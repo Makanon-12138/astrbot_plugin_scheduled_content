@@ -1,0 +1,142 @@
+{
+  "target_groups": {
+    "description": "推送目标群组/会话列表",
+    "type": "list",
+    "hint": "填入 unified_msg_origin，如「aiocqhttp:GroupMessage:群号」",
+    "obvious_hint": true,
+    "default": []
+  },
+  "http_proxy": {
+    "description": "HTTP 代理地址",
+    "type": "string",
+    "hint": "bgm/rawg 需要代理。如 http://127.0.0.1:7897",
+    "default": "http://127.0.0.1:7897"
+  },
+  "rawg_key": {
+    "description": "RAWG API 密钥",
+    "type": "string",
+    "hint": "从 https://rawg.io/apidocs 免费注册。不填则游戏版块无效。",
+    "default": ""
+  },
+  "game_days": {
+    "description": "游戏发售查询天数",
+    "type": "int",
+    "hint": "查询未来多少天内的即将发售游戏",
+    "default": 14
+  },
+  "cache_ttl_minutes": {
+    "description": "缓存时间（分钟）",
+    "type": "int",
+    "hint": "/看看日报X 在此时间内使用缓存",
+    "min": 1,
+    "max": 1440,
+    "default": 10
+  },
+  "max_concurrent_requests": {
+    "description": "最大并发请求数",
+    "type": "int",
+    "hint": "默认 5",
+    "min": 1,
+    "max": 20,
+    "default": 5
+  },
+  "summary_prompt": {
+    "description": "LLM 汇总提示词",
+    "type": "text",
+    "hint": "用于将原始数据润色为自然文字的 prompt",
+    "editor_mode": true,
+    "default": "你是群聊小助手。下面是从网站汇总的今日内容，请用自然随和的中文写一份简报，像朋友分享。控制在 400 字以内，分段清晰，适当用 emoji。"
+  },
+  "section_jokes": {
+    "description": "板块① 冷笑话 (52xiaohua.com) — 指令 /看看日报1",
+    "type": "object",
+    "hint": "配置板块1的开关、定时和随机偏移",
+    "items": {
+      "enabled": {
+        "description": "启用",
+        "type": "bool",
+        "default": true
+      },
+      "send_time": {
+        "description": "推送时间",
+        "type": "string",
+        "hint": "HH:MM",
+        "default": "08:00"
+      },
+      "random_offset_max": {
+        "description": "随机偏移(分钟)",
+        "type": "int",
+        "default": 15
+      }
+    }
+  },
+  "section_news": {
+    "description": "板块② 60秒新闻 (60s-api.viki.moe) — 指令 /看看日报2",
+    "type": "object",
+    "hint": "配置板块2的开关、定时和随机偏移",
+    "items": {
+      "enabled": {
+        "description": "启用",
+        "type": "bool",
+        "default": true
+      },
+      "send_time": {
+        "description": "推送时间",
+        "type": "string",
+        "hint": "HH:MM",
+        "default": "08:30"
+      },
+      "random_offset_max": {
+        "description": "随机偏移(分钟)",
+        "type": "int",
+        "default": 15
+      }
+    }
+  },
+  "section_bangumi": {
+    "description": "板块③ 今日番剧 (bgm.tv) — 指令 /看看日报3",
+    "type": "object",
+    "hint": "配置板块3的开关、定时和随机偏移",
+    "items": {
+      "enabled": {
+        "description": "启用",
+        "type": "bool",
+        "default": true
+      },
+      "send_time": {
+        "description": "推送时间",
+        "type": "string",
+        "hint": "HH:MM",
+        "default": "16:00"
+      },
+      "random_offset_max": {
+        "description": "随机偏移(分钟)",
+        "type": "int",
+        "default": 15
+      }
+    }
+  },
+  "section_games": {
+    "description": "板块④ 游戏发售 (rawg.io) — 指令 /看看日报4",
+    "type": "object",
+    "hint": "配置板块4的开关、定时和随机偏移。需先填写 rawg_key。",
+    "items": {
+      "enabled": {
+        "description": "启用",
+        "type": "bool",
+        "default": true
+      },
+      "send_time": {
+        "description": "推送时间",
+        "type": "string",
+        "hint": "HH:MM",
+        "default": "17:00"
+      },
+      "random_offset_max": {
+        "description": "随机偏移(分钟)",
+        "type": "int",
+        "default": 15
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+name: astrbot_plugin_scheduled_content
+display_name: 定时内容推送
+desc: 每日定时推送综合简报（60s新闻、冷笑话、番剧日历、游戏发售）
+version: 2.0.0
+author: Clala (based on 棒棒糖's daily_news)
+repo: https://github.com/clala/astrbot_plugin_scheduled_content
